@@ -23,6 +23,8 @@ The agent never calculates. Every number comes from a tool, and `llm.py` rejects
 
 Real weekly detergent sales of a US supermarket chain. One test year that the model had not seen.
 
+![Forecast error in both pilots](screenshots/forecast-error.png)
+
 | | Pilot 1: 20 products | Pilot 2: 20 other products |
 |---|---|---|
 | Forecast error: moving average | 103.2% | 59.9% |
@@ -68,7 +70,7 @@ python pilots/prepare_data.py detergent wlnd.csv upclnd.csv
 python pilots/run_pilot.py detergent
 ```
 
-`demo/` holds the web demo. `demo/check_plan.py` compares its planner with the Python optimiser.
+`demo/` holds the web demo. To open it, download the repository and open `demo/page.html` in a browser. `demo/check_plan.py` compares its planner with the Python optimiser.
 
 ## Data
 
