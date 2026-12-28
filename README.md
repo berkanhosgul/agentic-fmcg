@@ -1,5 +1,7 @@
 # Agentic AI-driven demand forecasting and inventory optimization for FMCG supply chains
 
+[![tests](https://github.com/berkanhosgul/agentic-fmcg/actions/workflows/tests.yml/badge.svg)](https://github.com/berkanhosgul/agentic-fmcg/actions/workflows/tests.yml)
+
 A planning agent for the moment when the plan breaks: a promotion moves, a delivery is late, demand jumps. It forecasts again, costs the options and recommends an order. A person approves it.
 
 Graduation project by Aziz Berkan Hoşgül, Industrial Engineering, Izmir University of Economics.
@@ -32,6 +34,21 @@ Real weekly detergent sales of a US supermarket chain. One test year that the mo
 
 The forecast gain repeats. It comes from products with strong promotions. The stock saving against a simple high-stock rule does not repeat.
 
+## When is the agent worth it?
+
+Cost with the agent, against the same system without it and against a simple alarm that orders an urgent delivery whenever stock is below the forecast. Every system was tuned again for each assumption (`pilots/sensitivity.py`; 10 random draws in the first row, 4 in the others).
+
+| Assumption | Pilot 1: no agent | Pilot 1: simple alarm | Pilot 2: no agent | Pilot 2: simple alarm |
+|---|---|---|---|---|
+| As in the pilot | -4% | +1% | -11% | -13% |
+| A lost sale costs only its margin | -1% | -2% | -6% | -7% |
+| A lost sale costs five margins | -17% | -9% | -13% | -11% |
+| Urgent delivery costs 25% extra | -5% | +7% | -3% | -7% |
+| No late orders, complete calendar | -2% | +5% | -3% | +1% |
+| Twice as many late orders and surprises | -12% | -7% | -12% | -16% |
+
+The agent is cheaper than the system without it in 12 of 12 cases, and cheaper than the simple alarm in 8. It pays off most when lost sales are expensive or when many orders are late and promotions are missing from the calendar. In a calm supply chain a simple alarm is enough.
+
 ## How the method changed
 
 The first two versions lost to the simple rule on pilot 1. Their safety stock ignored late deliveries and surprise promotions, and the second one used urgent deliveries to refill it (`results/earlier/`). The third version was locked before pilot 2. After pilot 2, a try with a rolling average and a looser warehouse limit did not change the picture (`results/after_lock/`), so the locked version is the one reported.
@@ -63,3 +80,5 @@ Raw data is not in this repository. `demo/data.js` holds chain-level weekly tota
 ## How it was built
 
 The code was written together with Claude (Anthropic) and checked with the tests in `tests/`.
+
+Part of a set of four planning projects: [forecast](https://github.com/berkanhosgul/demand-forecasting-studio), [stock](https://github.com/berkanhosgul/inventory-network-optimizer), [supply risk](https://github.com/berkanhosgul/supply-chain-resilience) and this agent.
