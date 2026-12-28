@@ -1,0 +1,21 @@
+{
+ "all": {
+  "moving_average": 0.1025289049744707,
+  "promo_rule": 0.10277640817637951,
+  "model": 0.09954508668919794
+ },
+ "promo_weeks": {
+  "moving_average": 0.10250154523708062,
+  "promo_rule": 0.10273634533095807,
+  "model": 0.0994463631407671
+ },
+ "normal_weeks": {
+  "moving_average": 0.12469549575710644,
+  "promo_rule": 0.13523493244448265,
+  "model": 0.17952993696297864
+ },
+ "range_hit": 0.7786407766990291,
+ "promo_share_of_units": 0.9987672434718008,
+ "items_better_than_rule": 9,
+ "items": 20
+}

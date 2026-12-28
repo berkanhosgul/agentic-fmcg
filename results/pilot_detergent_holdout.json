@@ -1,0 +1,111 @@
+{
+ "data": "detergent_holdout",
+ "assumptions": {
+  "holding_cost_per_year": 0.25,
+  "urgent_extra_cost": 0.1,
+  "late_order_chance": 0.1,
+  "promo_missing_from_calendar": 0.25,
+  "lead_time_weeks": 1,
+  "capacity_weeks": 10,
+  "lost_sale_multiple": 3.0,
+  "order_cost_share": 0.005
+ },
+ "items": 20,
+ "test_weeks": 52,
+ "seeds": 10,
+ "setting": {
+  "A": 12,
+  "A2": 4,
+  "B": [
+   1,
+   4
+  ],
+  "B_alarm": [
+   1,
+   2
+  ],
+  "C": [
+   2.5,
+   0
+  ]
+ },
+ "forecast_error": {
+  "all": {
+   "moving_average": 0.5993384075168869,
+   "promo_rule": 0.45075415816951747,
+   "model": 0.36555185068877566
+  },
+  "promo_weeks": {
+   "moving_average": 0.8282560330984031,
+   "promo_rule": 0.9435157296637136,
+   "model": 0.6352404747976698
+  },
+  "normal_weeks": {
+   "moving_average": 0.47698703620920874,
+   "promo_rule": 0.1873840753858635,
+   "model": 0.22140928891799486
+  },
+  "range_hit": 0.7767509727626459,
+  "promo_share_of_units": 0.3483124681973377,
+  "items_better_than_rule": 7,
+  "items": 20
+ },
+ "systems": {
+  "A": {
+   "fill": 0.9997679686282724,
+   "stock_weeks": 13.343242970705557,
+   "stockout_weeks": 0.0002884615384615385,
+   "cost": 0.05479230362028842,
+   "hold": 0.05122221887006081,
+   "lost": 0.00010670318088454839,
+   "ordering": 0.0034633815693430625,
+   "urgent": 0.0
+  },
+  "A2": {
+   "fill": 0.8922023071809783,
+   "stock_weeks": 3.54664491704614,
+   "stockout_weeks": 0.022403846153846156,
+   "cost": 0.08750040730205103,
+   "hold": 0.013614907754746514,
+   "lost": 0.06987889542982414,
+   "ordering": 0.004006604117480367,
+   "urgent": 0.0
+  },
+  "B": {
+   "fill": 0.9419071339892365,
+   "stock_weeks": 5.692735591686839,
+   "stockout_weeks": 0.006538461538461539,
+   "cost": 0.06190489705280324,
+   "hold": 0.021853349226042724,
+   "lost": 0.03731831862104147,
+   "ordering": 0.00273322920571904,
+   "urgent": 0.0
+  },
+  "B_alarm": {
+   "fill": 0.9307059572573649,
+   "stock_weeks": 3.903169981025841,
+   "stockout_weeks": 0.005673076923076923,
+   "cost": 0.06354701649461349,
+   "hold": 0.014983540919856677,
+   "lost": 0.04478242325444158,
+   "ordering": 0.0027102571079122384,
+   "urgent": 0.0010707952124029908
+  },
+  "C": {
+   "fill": 0.9399733337432247,
+   "stock_weeks": 2.6738012168862273,
+   "stockout_weeks": 0.009615384615384616,
+   "cost": 0.05500749591017308,
+   "hold": 0.010264223730847587,
+   "lost": 0.03862076236574104,
+   "ordering": 0.0025949461855879026,
+   "urgent": 0.0035275636279965537
+  }
+ },
+ "C_beats": {
+  "A": 5,
+  "A2": 10,
+  "B": 10,
+  "B_alarm": 10
+ }
+}
