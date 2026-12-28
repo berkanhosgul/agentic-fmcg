@@ -48,6 +48,7 @@ function show(e, k) {
 function draw() {
   if (!now) return;
   const { it, stock, fc } = work(now), s = $("ch"), W = s.clientWidth, H = s.clientHeight, n = 30, L = 4, B = 34, top = 26;
+  if (!W) return;
   const past = it.past, max = Math.max(...past.filter(v => v), ...fc[2], stock) * 1.04, bw = (W - L) / n, y = v => H - B - v / max * (H - B - top), x = k => L + k * bw;
   let g = "";
   past.forEach((v, k) => { if (v) g += `<rect x="${x(k) + 1}" y="${y(v)}" width="${bw - 2}" height="${H - B - y(v)}" fill="var(--bar)"/>`; });
